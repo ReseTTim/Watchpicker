@@ -1,0 +1,541 @@
+// ---------------------------------------------------------------------------
+// Variables
+// ---------------------------------------------------------------------------
+
+// Font: --font-main is set on <html> by next/font in layout.tsx.
+$font-main: var(--font-main), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+// Font weights
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-extrabold: 800;
+
+// Radii that aren't themeable custom properties
+$radius-pill: 999px;
+$radius-tile: 12px;
+
+// Breakpoints
+$bp-shell: 860px;
+$bp-pick: 560px;
+
+// ---------------------------------------------------------------------------
+// Mixins
+// ---------------------------------------------------------------------------
+
+// Strip native button styling; a clickable element that inherits the page font.
+@mixin button-reset {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+@mixin disabled-state {
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin pill-outline {
+  border: 1px solid var(--couch-line);
+  border-radius: $radius-pill;
+  background: transparent;
+  color: var(--screen);
+}
+
+// Portrait poster image (2:3) with a placeholder background while loading.
+@mixin poster($radius) {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: $radius;
+  background: var(--couch);
+}
+
+@mixin list-reset {
+  list-style: none;
+  padding: 0;
+}
+
+@mixin section-heading {
+  font-size: 1.1rem;
+  margin: 0 0 0.9rem;
+}
+
+@mixin display-heading {
+  font-weight: $font-weight-extrabold;
+  margin-top: 0;
+}
+
+@mixin field-label {
+  font-weight: $font-weight-semibold;
+  margin-bottom: 0.6rem;
+  display: block;
+  padding: 0;
+}
+
+@mixin muted {
+  color: var(--dim);
+}
+
+@mixin media-down($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Base
+// ---------------------------------------------------------------------------
+
+:root {
+  --night: #1b1f3b;
+  --couch: #262b52;
+  --couch-line: #383e70;
+  --screen: #edebfa;
+  --dim: #a3a6c9;
+  --lamp: #ffb347;
+  --lamp-ink: #2a1a00;
+  --radius-sm: 6px;
+  --radius-lg: 18px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: var(--night);
+  color: var(--screen);
+  font-family: $font-main;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lamp);
+  outline-offset: 2px;
+}
+
+// ---------------------------------------------------------------------------
+// Layout
+// ---------------------------------------------------------------------------
+
+.shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) 1fr;
+  gap: 3rem;
+  align-items: start;
+
+  @include media-down($bp-shell) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.brand {
+  @include display-heading;
+  font-size: 2.6rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.5rem;
+}
+
+.lede {
+  @include muted;
+  margin: 0 0 2rem;
+  max-width: 34ch;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.hint {
+  @include muted;
+  font-size: 0.875rem;
+}
+
+// ---------------------------------------------------------------------------
+// Form controls
+// ---------------------------------------------------------------------------
+
+.group {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.75rem;
+
+  legend {
+    @include field-label;
+  }
+}
+
+.label {
+  @include field-label;
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  background: var(--couch);
+  border-radius: $radius-pill;
+  padding: 4px;
+
+  button {
+    @include button-reset;
+    color: var(--dim);
+    font-weight: $font-weight-semibold;
+    padding: 0.45rem 1.1rem;
+    border-radius: $radius-pill;
+
+    &[aria-pressed="true"] {
+      background: var(--screen);
+      color: var(--night);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.providers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 0.6rem;
+}
+
+.provider {
+  @include button-reset;
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: $radius-tile;
+  border: 2px solid transparent;
+  background: var(--couch);
+  overflow: hidden;
+  opacity: 0.45;
+  transition: opacity 120ms, border-color 120ms;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &[aria-pressed="true"] {
+    opacity: 1;
+    border-color: var(--lamp);
+  }
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  @include button-reset;
+  @include pill-outline;
+  font-size: 0.9rem;
+  padding: 0.3rem 0.75rem;
+
+  &[aria-pressed="true"] {
+    background: var(--couch);
+    border-color: var(--lamp);
+  }
+}
+
+// "Show all" action shown as an extra .provider or .chip; must come after both to override them.
+.show-all {
+  opacity: 1;
+  background: transparent;
+  border: 2px dashed var(--couch-line);
+  color: var(--screen);
+  font-size: 0.9rem;
+  line-height: 1.1;
+  display: grid;
+  place-items: center;
+
+  &:hover {
+    border-color: var(--lamp);
+  }
+}
+
+select,
+input[type="range"] {
+  font: inherit;
+}
+
+select {
+  background: var(--couch);
+  color: var(--screen);
+  border: 1px solid var(--couch-line);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.6rem;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--lamp);
+}
+
+.go {
+  @include button-reset;
+  @include disabled-state;
+  width: 100%;
+  font-size: 1.15rem;
+  font-weight: $font-weight-bold;
+  background: var(--lamp);
+  color: var(--lamp-ink);
+  padding: 0.95rem;
+  border-radius: var(--radius-lg);
+}
+
+// ---------------------------------------------------------------------------
+// The stage: the one bold moment
+// ---------------------------------------------------------------------------
+
+.stage {
+  min-height: 520px;
+}
+
+.empty {
+  @include muted;
+  border: 2px dashed var(--couch-line);
+  border-radius: var(--radius-lg);
+  padding: 3rem 2rem;
+  text-align: center;
+  display: grid;
+  place-items: center;
+  min-height: 420px;
+
+  p {
+    max-width: 32ch;
+    margin: 0 auto;
+  }
+}
+
+.pick {
+  display: grid;
+  grid-template-columns: minmax(180px, 300px) 1fr;
+  gap: 2rem;
+  align-items: end;
+
+  @include media-down($bp-pick) {
+    grid-template-columns: 1fr;
+  }
+
+  h2 {
+    @include display-heading;
+    font-size: clamp(2.2rem, 5vw, 4.2rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    margin-bottom: 0.75rem;
+  }
+}
+
+.poster {
+  @include poster(var(--radius-lg));
+  width: 100%;
+  box-shadow: 0 0 80px 10px rgba(255, 179, 71, 0.18);
+}
+
+.meta {
+  @include muted;
+  margin: 0 0 1rem;
+}
+
+.overview {
+  max-width: 60ch;
+  margin: 0 0 1.5rem;
+}
+
+.again {
+  @include button-reset;
+  @include pill-outline;
+  font-weight: $font-weight-semibold;
+  padding: 0.55rem 1.2rem;
+}
+
+.reveal {
+  animation: reveal 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+    filter: brightness(2);
+  }
+}
+
+.alts {
+  margin-top: 3rem;
+
+  h3 {
+    @include section-heading;
+  }
+}
+
+.alt-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 0.8rem;
+}
+
+.alt {
+  @include button-reset;
+  text-align: left;
+
+  img {
+    @include poster(10px);
+    width: 100%;
+  }
+
+  span {
+    display: block;
+    font-size: 0.85rem;
+    margin-top: 0.35rem;
+    line-height: 1.25;
+  }
+}
+
+.error {
+  color: #ffb4a8;
+  margin-top: 1rem;
+}
+
+.credit {
+  @include muted;
+  font-size: 0.8rem;
+  margin-top: 2.5rem;
+
+  a {
+    color: inherit;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// ---------------------------------------------------------------------------
+// Watch history + AI suggestions
+// ---------------------------------------------------------------------------
+
+.watched {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.link {
+  @include button-reset;
+  font-size: 0.875rem;
+  color: var(--lamp);
+  text-decoration: underline;
+}
+
+.history {
+  summary {
+    font-weight: $font-weight-semibold;
+    cursor: pointer;
+  }
+
+  ul {
+    @include list-reset;
+    margin: 0.75rem 0 0;
+    display: grid;
+    gap: 0.4rem;
+    max-height: 260px;
+    overflow: auto;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0.75rem;
+    align-items: baseline;
+    font-size: 0.9rem;
+  }
+}
+
+.ai {
+  display: none;
+  margin-top: 3rem;
+  border-top: 1px solid var(--couch-line);
+  padding-top: 1.5rem;
+
+  h3 {
+    @include section-heading;
+  }
+}
+
+.suggestions {
+  @include list-reset;
+  margin: 1.25rem 0 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.suggestion {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 1rem;
+  align-items: start;
+
+  img,
+  .noposter {
+    @include poster(8px);
+    width: 72px;
+  }
+
+  p {
+    margin: 0.25rem 0 0;
+  }
+
+  .watched {
+    margin-top: 0.5rem;
+  }
+}
+
+// A section that is loading (and inert) looks dimmed, so it's clear why it doesn't respond.
+[aria-busy="true"] {
+  opacity: 0.5;
+  transition: opacity 120ms;
+}
