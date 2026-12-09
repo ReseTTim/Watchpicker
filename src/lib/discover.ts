@@ -1,6 +1,6 @@
 // Server-only: shared TMDB /discover query used by /api/discover and /api/suggest.
 import { tmdb, type MediaType } from "./tmdb";
-import type { Title } from "./types";
+import type { Title, TitleDetail, Genre } from "./types";
 
 export type RawTitle = {
   id: number;
@@ -53,5 +53,19 @@ export function toTitle(r: RawTitle): Title {
     overview: r.overview,
     poster: r.poster_path ? `https://image.tmdb.org/t/p/w342${r.poster_path}` : null,
     rating: Math.round(r.vote_average * 10) / 10,
+  };
+}
+
+// /movie/{id} and /tv/{id} return full genre objects and a backdrop instead of genre_ids.
+export type RawDetail = RawTitle & {
+  backdrop_path: string | null;
+  genres: Genre[];
+};
+
+export function toTitleDetail(r: RawDetail): TitleDetail {
+  return {
+    ...toTitle(r),
+    backdrop: r.backdrop_path ? `https://image.tmdb.org/t/p/w1280${r.backdrop_path}` : null,
+    genres: r.genres ?? [],
   };
 }

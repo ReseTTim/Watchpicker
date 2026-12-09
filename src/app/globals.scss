@@ -1,124 +1,20 @@
-// ---------------------------------------------------------------------------
-// Variables
-// ---------------------------------------------------------------------------
+// Global styles. Tokens, mixins and the shared partials live in src/styles/.
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
 
-// Font: --font-main is set on <html> by next/font in layout.tsx.
-$font-main: var(--font-main), system-ui, -apple-system, "Segoe UI", sans-serif;
-
-// Font weights
-$font-weight-semibold: 600;
-$font-weight-bold: 700;
-$font-weight-extrabold: 800;
-
-// Radii that aren't themeable custom properties
-$radius-pill: 999px;
-$radius-tile: 12px;
-
-// Breakpoints
-$bp-shell: 860px;
-$bp-pick: 560px;
-
-// ---------------------------------------------------------------------------
-// Mixins
-// ---------------------------------------------------------------------------
-
-// Strip native button styling; a clickable element that inherits the page font.
-@mixin button-reset {
-  font: inherit;
-  background: none;
-  border: 0;
-  padding: 0;
-  color: inherit;
-  cursor: pointer;
-}
-
-@mixin disabled-state {
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-}
-
-@mixin pill-outline {
-  border: 1px solid var(--couch-line);
-  border-radius: $radius-pill;
-  background: transparent;
-  color: var(--screen);
-}
-
-// Portrait poster image (2:3) with a placeholder background while loading.
-@mixin poster($radius) {
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
-  border-radius: $radius;
-  background: var(--couch);
-}
-
-@mixin list-reset {
-  list-style: none;
-  padding: 0;
-}
-
-@mixin section-heading {
-  font-size: 1.1rem;
-  margin: 0 0 0.9rem;
-}
-
-@mixin display-heading {
-  font-weight: $font-weight-extrabold;
-  margin-top: 0;
-}
-
-@mixin field-label {
-  font-weight: $font-weight-semibold;
-  margin-bottom: 0.6rem;
-  display: block;
-  padding: 0;
-}
-
-@mixin muted {
-  color: var(--dim);
-}
-
-@mixin media-down($breakpoint) {
-  @media (max-width: $breakpoint) {
-    @content;
-  }
-}
+// Order matters: these output CSS, in this order, before the rules below.
+@use "../styles/root";
+@use "../styles/reset";
+@use "../styles/typography";
+@use "../styles/forms";
 
 // ---------------------------------------------------------------------------
 // Base
 // ---------------------------------------------------------------------------
 
-:root {
-  --night: #1b1f3b;
-  --couch: #262b52;
-  --couch-line: #383e70;
-  --screen: #edebfa;
-  --dim: #a3a6c9;
-  --lamp: #ffb347;
-  --lamp-ink: #2a1a00;
-  --radius-sm: 6px;
-  --radius-lg: 18px;
-  color-scheme: dark;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-}
-
 body {
   background: var(--night);
   color: var(--screen);
-  font-family: $font-main;
-  font-size: 1rem;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
 }
 
 :focus-visible {
@@ -133,183 +29,22 @@ body {
 .shell {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 2.5rem 1.25rem 4rem;
+  padding: $space-xl $space-sm $space-xxl;
   display: grid;
   grid-template-columns: minmax(280px, 380px) 1fr;
-  gap: 3rem;
+  gap: $space-xl;
   align-items: start;
 
   @include media-down($bp-shell) {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: $space-lg;
   }
-}
-
-.brand {
-  @include display-heading;
-  font-size: 2.6rem;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  margin-bottom: 0.5rem;
-}
-
-.lede {
-  @include muted;
-  margin: 0 0 2rem;
-  max-width: 34ch;
 }
 
 .row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-}
-
-.hint {
-  @include muted;
-  font-size: 0.875rem;
-}
-
-// ---------------------------------------------------------------------------
-// Form controls
-// ---------------------------------------------------------------------------
-
-.group {
-  border: 0;
-  padding: 0;
-  margin: 0 0 1.75rem;
-
-  legend {
-    @include field-label;
-  }
-}
-
-.label {
-  @include field-label;
-}
-
-.segmented {
-  display: inline-flex;
-  flex-wrap: wrap;
-  background: var(--couch);
-  border-radius: $radius-pill;
-  padding: 4px;
-
-  button {
-    @include button-reset;
-    color: var(--dim);
-    font-weight: $font-weight-semibold;
-    padding: 0.45rem 1.1rem;
-    border-radius: $radius-pill;
-
-    &[aria-pressed="true"] {
-      background: var(--screen);
-      color: var(--night);
-    }
-
-    &:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-  }
-}
-
-.providers {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
-  gap: 0.6rem;
-}
-
-.provider {
-  @include button-reset;
-  position: relative;
-  aspect-ratio: 1;
-  border-radius: $radius-tile;
-  border: 2px solid transparent;
-  background: var(--couch);
-  overflow: hidden;
-  opacity: 0.45;
-  transition: opacity 120ms, border-color 120ms;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  &[aria-pressed="true"] {
-    opacity: 1;
-    border-color: var(--lamp);
-  }
-
-  &:hover {
-    opacity: 0.85;
-  }
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.chip {
-  @include button-reset;
-  @include pill-outline;
-  font-size: 0.9rem;
-  padding: 0.3rem 0.75rem;
-
-  &[aria-pressed="true"] {
-    background: var(--couch);
-    border-color: var(--lamp);
-  }
-}
-
-// "Show all" action shown as an extra .provider or .chip; must come after both to override them.
-.show-all {
-  opacity: 1;
-  background: transparent;
-  border: 2px dashed var(--couch-line);
-  color: var(--screen);
-  font-size: 0.9rem;
-  line-height: 1.1;
-  display: grid;
-  place-items: center;
-
-  &:hover {
-    border-color: var(--lamp);
-  }
-}
-
-select,
-input[type="range"] {
-  font: inherit;
-}
-
-select {
-  background: var(--couch);
-  color: var(--screen);
-  border: 1px solid var(--couch-line);
-  border-radius: var(--radius-sm);
-  padding: 0.45rem 0.6rem;
-}
-
-input[type="range"] {
-  width: 100%;
-  accent-color: var(--lamp);
-}
-
-.go {
-  @include button-reset;
-  @include disabled-state;
-  width: 100%;
-  font-size: 1.15rem;
-  font-weight: $font-weight-bold;
-  background: var(--lamp);
-  color: var(--lamp-ink);
-  padding: 0.95rem;
-  border-radius: var(--radius-lg);
 }
 
 // ---------------------------------------------------------------------------
@@ -324,7 +59,7 @@ input[type="range"] {
   @include muted;
   border: 2px dashed var(--couch-line);
   border-radius: var(--radius-lg);
-  padding: 3rem 2rem;
+  padding: $space-xl $space-lg;
   text-align: center;
   display: grid;
   place-items: center;
@@ -339,7 +74,7 @@ input[type="range"] {
 .pick {
   display: grid;
   grid-template-columns: minmax(180px, 300px) 1fr;
-  gap: 2rem;
+  gap: $space-lg;
   align-items: end;
 
   @include media-down($bp-pick) {
@@ -348,10 +83,10 @@ input[type="range"] {
 
   h2 {
     @include display-heading;
-    font-size: clamp(2.2rem, 5vw, 4.2rem);
+    font-size: clamp(2.25rem, 5vw, 4.25rem); // 36px – 68px
     line-height: 0.95;
     letter-spacing: -0.035em;
-    margin-bottom: 0.75rem;
+    margin-bottom: $space-sm;
   }
 }
 
@@ -361,21 +96,20 @@ input[type="range"] {
   box-shadow: 0 0 80px 10px rgba(255, 179, 71, 0.18);
 }
 
-.meta {
-  @include muted;
-  margin: 0 0 1rem;
-}
-
 .overview {
   max-width: 60ch;
-  margin: 0 0 1.5rem;
+  margin: 0 0 $space-sm;
 }
 
+.read-more,
 .again {
   @include button-reset;
-  @include pill-outline;
   font-weight: $font-weight-semibold;
-  padding: 0.55rem 1.2rem;
+  padding: $space-xs $space-sm;
+}
+
+.read-more {
+  @include pill-outline;
 }
 
 .reveal {
@@ -395,7 +129,7 @@ input[type="range"] {
 }
 
 .alts {
-  margin-top: 3rem;
+  margin-top: $space-xl;
 
   h3 {
     @include section-heading;
@@ -405,7 +139,7 @@ input[type="range"] {
 .alt-row {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-  gap: 0.8rem;
+  gap: $space-sm;
 }
 
 .alt {
@@ -419,24 +153,9 @@ input[type="range"] {
 
   span {
     display: block;
-    font-size: 0.85rem;
-    margin-top: 0.35rem;
+    font-size: $font-size-sm;
+    margin-top: $space-xxs;
     line-height: 1.25;
-  }
-}
-
-.error {
-  color: #ffb4a8;
-  margin-top: 1rem;
-}
-
-.credit {
-  @include muted;
-  font-size: 0.8rem;
-  margin-top: 2.5rem;
-
-  a {
-    color: inherit;
   }
 }
 
@@ -460,13 +179,13 @@ input[type="range"] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
-  margin-top: 1rem;
+  gap: $space-xs;
+  margin-top: $space-sm;
 }
 
 .link {
   @include button-reset;
-  font-size: 0.875rem;
+  font-size: $font-size-sm;
   color: var(--lamp);
   text-decoration: underline;
 }
@@ -479,9 +198,9 @@ input[type="range"] {
 
   ul {
     @include list-reset;
-    margin: 0.75rem 0 0;
+    margin: $space-xs 0 0;
     display: grid;
-    gap: 0.4rem;
+    gap: $space-xs;
     max-height: 260px;
     overflow: auto;
   }
@@ -489,17 +208,17 @@ input[type="range"] {
   li {
     display: grid;
     grid-template-columns: 1fr auto auto;
-    gap: 0.75rem;
+    gap: $space-sm;
     align-items: baseline;
-    font-size: 0.9rem;
+    font-size: $font-size-sm;
   }
 }
 
 .ai {
   display: none;
-  margin-top: 3rem;
+  margin-top: $space-xl;
   border-top: 1px solid var(--couch-line);
-  padding-top: 1.5rem;
+  padding-top: $space-lg;
 
   h3 {
     @include section-heading;
@@ -508,15 +227,15 @@ input[type="range"] {
 
 .suggestions {
   @include list-reset;
-  margin: 1.25rem 0 0;
+  margin: $space-sm 0 0;
   display: grid;
-  gap: 1rem;
+  gap: $space-sm;
 }
 
 .suggestion {
   display: grid;
   grid-template-columns: 72px 1fr;
-  gap: 1rem;
+  gap: $space-sm;
   align-items: start;
 
   img,
@@ -526,11 +245,65 @@ input[type="range"] {
   }
 
   p {
-    margin: 0.25rem 0 0;
+    margin: $space-xxs 0 0;
   }
 
   .watched {
-    margin-top: 0.5rem;
+    margin-top: $space-xs;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Detail page: /<mediaType>/<id>/<slug>
+// ---------------------------------------------------------------------------
+
+.detail-header {
+  min-height: 400px;
+  display: grid;
+  place-items: center;
+  padding: $space-xl $space-sm;
+  text-align: center;
+  background-color: var(--couch);
+  background-size: cover;
+  background-position: center;
+  // Dark overlay so the title stays readable on any image, fading into the page below.
+  box-shadow: inset 0 -160px 120px -40px var(--night), inset 0 0 0 100vmax rgba(27, 31, 59, 0.4);
+
+  h1 {
+    @include display-heading;
+    font-size: $font-size-display;
+    line-height: 1.1;
+    max-width: 20ch;
+    margin: 0;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+  }
+}
+
+.detail-rating {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: var(--lamp);
+  margin-left: $space-sm;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.detail-body {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: $space-lg $space-sm $space-xxl;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: $space-xl;
+
+  @include media-down($bp-shell) {
+    grid-template-columns: 1fr;
+  }
+
+  // Read-only genre chips render as a list.
+  ul.chips {
+    @include list-reset;
+    margin: 0 0 $space-sm;
   }
 }
 

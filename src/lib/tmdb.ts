@@ -30,6 +30,7 @@ export function parseMediaType(v: string | null): MediaType {
   return v === "tv" || v === "movie" ? v : DEFAULT_MEDIA_TYPE;
 }
 
+
 export function region(v: string | null): string {
   const r = (v ?? DEFAULT_REGION).toUpperCase();
   return /^[A-Z]{2}$/.test(r) ? r : DEFAULT_REGION;

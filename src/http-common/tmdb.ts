@@ -1,7 +1,7 @@
 import { getJSON } from './index';
 import { cached , ONE_DAY } from "@/lib/cache";
 
-import type { Provider, Genre, Title, Criteria } from "@/lib/types";
+import type { Provider, Genre, Title, TitleDetail, Criteria } from "@/lib/types";
 
 import { DEFAULT_REGION, type MediaType } from "@/lib/config";
 
@@ -36,4 +36,8 @@ export const fetchTitles = async (criteria: Criteria, page: number) => {
   const query = discoverQuery(criteria);
   return cached(`discover:${query}&page=${page}`, "", () =>
     getJSON<DiscoverPage>(`/api/discover?${query}&page=${page}`), ONE_DAY);
+}
+
+export const fetchDetail = async (mediaType: MediaType, id: number) => {
+  return getJSON<TitleDetail>(`/api/detail?type=${mediaType}&id=${id}`);
 }

@@ -16,6 +16,12 @@ export type Title = {
   rating: number;
 };
 
+// A title on its detail page: the basics plus a wide header image and its genres.
+export type TitleDetail = Title & {
+  backdrop: string | null;
+  genres: Genre[];
+};
+
 // An AI suggestion: a normal title plus why it fits the watch history.
 export type Suggestion = Title & { reason: string };
 

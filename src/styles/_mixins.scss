@@ -1,0 +1,66 @@
+// Reusable style blocks. Load with: @use "../styles/mixins" as *;
+@use "variables" as *;
+
+// Strip native button styling; a clickable element that inherits the page font.
+@mixin button-reset {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+@mixin disabled-state {
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin pill-outline {
+  border: 1px solid var(--couch-line);
+  border-radius: $radius-pill;
+  background: transparent;
+  color: var(--screen);
+}
+
+// Portrait poster image (2:3) with a placeholder background while loading.
+@mixin poster($radius) {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: $radius;
+  background: var(--couch);
+}
+
+@mixin list-reset {
+  list-style: none;
+  padding: 0;
+}
+
+@mixin section-heading {
+  font-size: $font-size-lg;
+  margin: 0 0 $space-sm;
+}
+
+@mixin display-heading {
+  font-weight: $font-weight-extrabold;
+  margin-top: 0;
+}
+
+@mixin field-label {
+  font-weight: $font-weight-semibold;
+  margin-bottom: $space-xs;
+  display: block;
+  padding: 0;
+}
+
+@mixin muted {
+  color: var(--dim);
+}
+
+@mixin media-down($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}

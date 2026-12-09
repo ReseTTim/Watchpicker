@@ -1,0 +1,14 @@
+// Theme colours and radii as CSS custom properties (can change at runtime).
+
+:root {
+  --night: #1b1f3b;
+  --couch: #262b52;
+  --couch-line: #383e70;
+  --screen: #edebfa;
+  --dim: #a3a6c9;
+  --lamp: #ffb347;
+  --lamp-ink: #2a1a00;
+  --radius-sm: 6px;
+  --radius-lg: 18px;
+  color-scheme: dark;
+}

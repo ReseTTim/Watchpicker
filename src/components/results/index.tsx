@@ -58,6 +58,13 @@ export default function ResultsIndex () {
   // The shown title follows the URL, so clicking an alternative (or going back) swaps it.
   const id = searchParams.get("id");
   const title = pool.find((t) => `${t.id}` === id) ?? null;
+  
+  /*
+  if (id && !title) {
+    router.push("/");
+    return;
+  }
+  */
 
   return (
     // While picking, only this section is blocked: inert stops clicks and keyboard focus here.

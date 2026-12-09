@@ -1,0 +1,33 @@
+// Design tokens. Load with: @use "../styles/variables" as *;
+
+// Font: --font-main is set on <html> by next/font in layout.tsx.
+$font-main: var(--font-main), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+// Spacing scale (1rem = 16px), for gap, margin and padding. Only use these.
+$space-xxs: 0.25rem; // 4px
+$space-xs: 0.5rem;   // 8px
+$space-sm: 1rem;     // 16px
+$space-md: 1.5rem;   // 24px, avoid where possible
+$space-lg: 2rem;     // 32px
+$space-xl: 3rem;     // 48px
+$space-xxl: 4rem;    // 64px
+
+// Font sizes: always whole, even pixels
+$font-size-xs: 0.75rem;       // 12px
+$font-size-sm: 0.875rem;      // 14px
+$font-size-md: 1rem;          // 16px
+$font-size-lg: 1.125rem;      // 18px
+$font-size-display: 2.625rem; // 42px
+
+// Font weights
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-extrabold: 800;
+
+// Radii that aren't themeable custom properties
+$radius-pill: 999px;
+$radius-tile: 12px;
+
+// Breakpoints
+$bp-shell: 860px;
+$bp-pick: 560px;

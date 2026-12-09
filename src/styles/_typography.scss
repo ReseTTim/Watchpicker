@@ -1,0 +1,49 @@
+// Page font and text styles.
+@use "variables" as *;
+@use "mixins" as *;
+
+body {
+  font-family: $font-main;
+  font-size: $font-size-md;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.brand {
+  @include display-heading;
+  font-size: $font-size-display;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: $space-xs;
+}
+
+.lede {
+  @include muted;
+  margin: 0 0 $space-lg;
+  max-width: 34ch;
+}
+
+.hint {
+  @include muted;
+  font-size: $font-size-sm;
+}
+
+.meta {
+  @include muted;
+  margin: 0 0 $space-sm;
+}
+
+.error {
+  color: #ffb4a8;
+  margin-top: $space-sm;
+}
+
+.credit {
+  @include muted;
+  font-size: $font-size-xs;
+  margin-top: $space-lg;
+
+  a {
+    color: inherit;
+  }
+}

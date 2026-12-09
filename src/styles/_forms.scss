@@ -1,0 +1,141 @@
+// Form controls: fieldsets, switches, provider tiles, chips, select, range, submit.
+@use "variables" as *;
+@use "mixins" as *;
+
+.group {
+  border: 0;
+  padding: 0;
+  margin: 0 0 $space-lg;
+
+  legend {
+    @include field-label;
+  }
+}
+
+.label {
+  @include field-label;
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  background: var(--couch);
+  border-radius: $radius-pill;
+  padding: $space-xxs;
+
+  button {
+    @include button-reset;
+    color: var(--dim);
+    font-weight: $font-weight-semibold;
+    padding: $space-xs $space-sm;
+    border-radius: $radius-pill;
+
+    &[aria-pressed="true"] {
+      background: var(--screen);
+      color: var(--night);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.providers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: $space-xs;
+}
+
+.provider {
+  @include button-reset;
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: $radius-tile;
+  border: 2px solid transparent;
+  background: var(--couch);
+  overflow: hidden;
+  opacity: 0.45;
+  transition: opacity 120ms, border-color 120ms;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &[aria-pressed="true"] {
+    opacity: 1;
+    border-color: var(--lamp);
+  }
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs;
+}
+
+.chip {
+  @include button-reset;
+  @include pill-outline;
+  font-size: $font-size-sm;
+  padding: $space-xxs $space-sm;
+
+  &[aria-pressed="true"] {
+    background: var(--couch);
+    border-color: var(--lamp);
+  }
+}
+
+// "Show all" action shown as an extra .provider or .chip; must come after both to override them.
+.show-all {
+  opacity: 1;
+  background: transparent;
+  border: 2px dashed var(--couch-line);
+  color: var(--screen);
+  font-size: $font-size-sm;
+  line-height: 1.1;
+  display: grid;
+  place-items: center;
+
+  &:hover {
+    border-color: var(--lamp);
+  }
+}
+
+select,
+input[type="range"] {
+  font: inherit;
+}
+
+select {
+  background: var(--couch);
+  color: var(--screen);
+  border: 1px solid var(--couch-line);
+  border-radius: var(--radius-sm);
+  padding: $space-xs;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--lamp);
+}
+
+.go {
+  @include button-reset;
+  @include disabled-state;
+  width: 100%;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  background: var(--lamp);
+  color: var(--lamp-ink);
+  padding: $space-sm;
+  border-radius: var(--radius-lg);
+}

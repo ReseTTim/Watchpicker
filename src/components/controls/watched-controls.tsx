@@ -30,11 +30,11 @@ export default function WatchedControls({ mediaType, t}: {
   }
 
   return (
-    <div className="watched" role="group" aria-label="Already watched?">
-      <span className="hint">Seen it?</span>
+    <fieldset className="group watched" role="group" aria-label="Already watched?">
+      <legend className="hint">Seen it?</legend>
       <button className="chip" onClick={() => onMark("liked")}>Liked it</button>
       <button className="chip" onClick={() => onMark("neutral")}>It was ok</button>
       <button className="chip" onClick={() => onMark("disliked")}>Not for me</button>
-    </div>
+    </fieldset>
   );
 }
